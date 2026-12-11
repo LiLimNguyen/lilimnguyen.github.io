@@ -13,6 +13,7 @@ export default defineConfig({
         four: "drop-four/index.html",
         hockey: "puck-rush/index.html",
         sumo: "ring-out/index.html",
+        tanks: "tank-tussle/index.html",
       },
     },
   },
