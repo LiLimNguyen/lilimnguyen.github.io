@@ -10,6 +10,7 @@ import { Chess, type Color, type Move, type PieceSymbol, type Square } from "che
 import { Board, type BoardPiece, type BoardState, type MoveAnim } from "./board";
 import { Engine, LEVELS, type Level } from "./engine";
 import { pieceSrc } from "./pieces";
+import { registerOfflineApp } from "../shared/offline-app";
 import { chord, knock, setSoundEnabled, tone, unlockAudio } from "../shared/sound";
 
 // ---------------------------------------------------------------- types
@@ -1055,3 +1056,5 @@ if (saved && saved.moves.length && !saved.result) {
   startGame({ ...newGameState(prefs.mode, prefs.levelId, "w", prefs.autoflip, prefs.tc), colorPref: prefs.colorPref });
   openSetup();
 }
+
+registerOfflineApp("../sw.js");

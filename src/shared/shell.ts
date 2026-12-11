@@ -10,6 +10,10 @@ import "@fontsource/inter/latin-700.css";
 import "./base.css";
 import "./shell.css";
 import { chord, setSoundEnabled, soundEnabled, tone, unlockAudio } from "./sound";
+import { registerOfflineApp } from "./offline-app";
+
+// Every two-player game page lives one folder down from the site root.
+registerOfflineApp("../sw.js");
 
 /** Link back to the game list: a folder online, a file in the offline copy. */
 const HOME_HREF = import.meta.env.MODE === "offline" ? "index.html" : "../";

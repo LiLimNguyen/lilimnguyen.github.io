@@ -6,6 +6,7 @@ import "@fontsource/inter/latin-700.css";
 import "../shared/base.css";
 import "./home.css";
 import { pieceSrc } from "../chess/pieces";
+import { registerOfflineApp } from "../shared/offline-app";
 
 // Where the Borderline build is hosted (it needs its own site root).
 // Empty until it is online.
@@ -173,3 +174,5 @@ document.getElementById("filters")!.addEventListener("click", (e) => {
   render();
 });
 render();
+
+registerOfflineApp("sw.js");
