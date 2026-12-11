@@ -11,6 +11,7 @@ export default defineConfig({
         home: "index.html",
         chess: "chess/index.html",
         four: "drop-four/index.html",
+        hockey: "puck-rush/index.html",
       },
     },
   },
