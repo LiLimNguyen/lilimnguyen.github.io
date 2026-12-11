@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         home: "index.html",
         chess: "chess/index.html",
+        four: "drop-four/index.html",
       },
     },
   },

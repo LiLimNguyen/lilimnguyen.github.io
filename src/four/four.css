@@ -1,0 +1,119 @@
+.four {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px 20px;
+  --board: #2b2824;
+}
+.four-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+.four-status i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--dc);
+  border: 2px solid var(--ink);
+}
+.four-area {
+  position: relative;
+  width: calc(var(--cs) * 7);
+}
+.four-preview {
+  position: relative;
+  height: calc(var(--cs) * 1.1);
+}
+.four-preview .ghost {
+  position: absolute;
+  left: 0;
+  top: calc(var(--cs) * 0.15);
+  transition: transform 0.16s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.15s;
+}
+.ghost.hide {
+  opacity: 0;
+}
+.four-board {
+  position: relative;
+  width: calc(var(--cs) * 7);
+  height: calc(var(--cs) * 6);
+}
+.four-discs {
+  position: absolute;
+  inset: 0;
+}
+.disc {
+  position: absolute;
+  width: var(--cs);
+  height: var(--cs);
+}
+.disc::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, transparent 0 46%, rgba(0, 0, 0, 0.16) 47% 52%, transparent 53%),
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35), transparent 45%), var(--dc);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18);
+}
+.disc.win::before {
+  box-shadow: 0 0 0 calc(var(--cs) * 0.06) #fff, 0 0 0 calc(var(--cs) * 0.1) var(--ink);
+  animation: win-pulse 0.8s ease-in-out infinite alternate;
+}
+.disc.dim::before {
+  filter: saturate(0.4) brightness(0.85);
+}
+@keyframes win-pulse {
+  to {
+    transform: scale(0.88);
+  }
+}
+.four-frame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-radius: calc(var(--cs) * 0.18);
+  box-shadow: 0 0 0 calc(var(--cs) * 0.12) var(--board), 6px 6px 0 calc(var(--cs) * 0.12) rgba(30, 28, 25, 0.35);
+  pointer-events: none;
+}
+.hole {
+  background: radial-gradient(circle, transparent 0 calc(var(--cs) * 0.37), rgba(0, 0, 0, 0.35) calc(var(--cs) * 0.37) calc(var(--cs) * 0.39), var(--board) calc(var(--cs) * 0.395));
+}
+.four-cols {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.four-cols .col {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.four-cols .col:focus-visible {
+  outline-offset: -4px;
+}
+.four-cols.off .col {
+  cursor: default;
+}
+@media (hover: hover) {
+  .four-cols:not(.off) .col:hover {
+    background: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.07));
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .four {
+    --board: #3a4a66;
+  }
+}

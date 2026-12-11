@@ -1,0 +1,253 @@
+/* Shared frame for the two-player games. */
+
+.duel-page {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.duel-bar {
+  flex: none;
+  gap: 8px;
+}
+.duel-bar .brand {
+  white-space: nowrap;
+}
+.scoreboard {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+.scoreboard .dash {
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 4px 0 10px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--panel);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.chip:last-child {
+  flex-direction: row-reverse;
+  padding: 0 10px 0 4px;
+}
+.chip i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pc);
+  flex: none;
+}
+.chip .nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip b {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--pc);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.chip.turn {
+  box-shadow: 0 0 0 3px var(--pc);
+}
+.chip.bump b {
+  animation: bump 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.6);
+}
+@keyframes bump {
+  40% {
+    transform: scale(1.45);
+  }
+}
+@media (max-width: 640px) {
+  .duel-bar .brand {
+    display: none;
+  }
+  .duel-bar .back-link span {
+    display: none;
+  }
+  .chip .nm {
+    display: none;
+  }
+  .chip,
+  .chip:last-child {
+    padding: 0 3px;
+  }
+  .duel-bar .icon-btn {
+    width: 40px;
+  }
+}
+
+.duel-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.duel-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 30;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  text-align: center;
+}
+.banner b {
+  padding: 8px 22px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--bc);
+  color: #fff;
+  box-shadow: 5px 5px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 6vmin, 52px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.banner span {
+  padding: 3px 12px;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  font-weight: 700;
+}
+.banner.show b {
+  animation: banner-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+@keyframes banner-in {
+  from {
+    transform: scale(0.4) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+.duel-card {
+  width: min(480px, 100%) !important;
+}
+.duel-card .seg + .lvl,
+.duel-card > .seg:first-of-type {
+  margin-top: 4px;
+}
+.duel-card .start {
+  width: 100%;
+  margin-top: 18px;
+}
+.howto {
+  margin-top: 16px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.howto summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.howto summary::-webkit-details-marker {
+  display: none;
+}
+.howto summary svg {
+  width: 20px;
+  height: 20px;
+}
+.howto ul {
+  margin: 0;
+  padding: 0 14px 12px 32px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.howto li + li {
+  margin-top: 4px;
+}
+.howto kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 5px;
+  border: 1.5px solid var(--ink-3);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  background: var(--panel);
+  font: 600 12px/18px var(--font-body);
+  text-align: center;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+.duel-card .over-badge {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 4px auto 14px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: var(--hard);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  animation: badge-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+@keyframes badge-pop {
+  from {
+    transform: scale(0.3) rotate(-25deg);
+    opacity: 0;
+  }
+}
+.duel-card .over-title,
+.duel-card .over-score {
+  text-align: center;
+}
+.duel-bar .back-link svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.duel-bar .icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
