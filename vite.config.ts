@@ -15,6 +15,7 @@ export default defineConfig({
         sumo: "ring-out/index.html",
         tanks: "tank-tussle/index.html",
         quick: "quick-draw/index.html",
+        stack: "stack-duel/index.html",
       },
     },
   },
