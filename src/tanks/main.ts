@@ -24,7 +24,7 @@ const shell = new Shell({
     "Shells bounce off walls, so you can shoot around corners. Careful: your own shells can hit you too.",
     "You can have five shells in play at once. Each round gets a new maze.",
     "Touch: drag on your half of the screen to drive that way, tap your round button to fire.",
-    "Keyboard: Blue <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> and <kbd>Space</kbd>, Red the arrow keys and <kbd>Enter</kbd>.",
+    "Keyboard: Blue drives with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> (the tank goes the way you press) and fires with <kbd>Space</kbd>; Red uses the arrow keys and <kbd>Enter</kbd>.",
   ],
 });
 const stage = new Stage2D(shell.stage);
@@ -184,6 +184,7 @@ function newRound() {
   spawnGrace = 0.6;
 }
 let spawnGrace = 0;
+const speed = [0, 0];
 
 // ---------------------------------------------------------------- input
 
@@ -200,24 +201,34 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
 window.addEventListener("blur", () => keys.clear());
 
-/** Returns [throttle -1..1, turn -1..1] for a human tank. */
+/**
+ * Returns [throttle 0..1, turn] for a human tank. Keys and sticks both give a screen
+ * direction: the tank turns to face it and drives that way (W up, A left, S down,
+ * D right), like most top-down games. It only drives once it roughly faces the
+ * direction, so it never slides sideways.
+ */
 function control(p: Side): [number, number] {
   const t = tanks[p];
   const k = p === 0 ? ["w", "s", "a", "d"] : ["arrowup", "arrowdown", "arrowleft", "arrowright"];
   const both = p === 0 && shell.vsCpu;
   const has = (i: number) => keys.has(k[i]) || (both && keys.has(["arrowup", "arrowdown", "arrowleft", "arrowright"][i]));
-  let thr = (has(0) ? 1 : 0) - (has(1) ? 1 : 0);
-  let turn = (has(3) ? 1 : 0) - (has(2) ? 1 : 0);
+  let x = (has(3) ? 1 : 0) - (has(2) ? 1 : 0);
+  let y = (has(1) ? 1 : 0) - (has(0) ? 1 : 0);
+  let mag = x || y ? 1 : 0;
   const st = pads.sticks[p];
   if (st.active && Math.hypot(st.x, st.y) > 0.15) {
-    // Stick: point the tank where the stick points, drive when roughly facing it.
-    const want = Math.atan2(st.y, st.x);
-    let d = want - t.a;
-    while (d > Math.PI) d -= Math.PI * 2;
-    while (d < -Math.PI) d += Math.PI * 2;
-    turn = clamp(d * 3, -1, 1);
-    thr = Math.min(1, Math.hypot(st.x, st.y)) * Math.max(0, Math.cos(d));
+    x = st.x;
+    y = st.y;
+    mag = Math.min(1, Math.hypot(st.x, st.y));
   }
+  if (!mag) return [0, 0];
+  let d = Math.atan2(y, x) - t.a;
+  while (d > Math.PI) d -= Math.PI * 2;
+  while (d < -Math.PI) d += Math.PI * 2;
+  // Fast, eased turn: quick when far off, gentle when nearly lined up.
+  const turn = clamp(d * 5, -1.9, 1.9);
+  const facing = Math.cos(d);
+  const thr = facing > 0.5 ? mag * ((facing - 0.5) / 0.5) ** 0.6 : 0;
   return [thr, turn];
 }
 
@@ -476,7 +487,10 @@ function step(dt: number) {
       turn = cpuState.turn;
     } else [thr, turn] = control(p);
     t.a += turn * TURN * dt;
-    const v = thr * SPEED * (thr < 0 ? 0.65 : 1);
+    // Ease speed up and down instead of jumping straight to it.
+    const want = thr * SPEED * (thr < 0 ? 0.65 : 1);
+    speed[p] += (want - speed[p]) * Math.min(1, dt * (want > speed[p] ? 9 : 14));
+    const v = speed[p];
     t.x += Math.cos(t.a) * v * dt;
     t.y += Math.sin(t.a) * v * dt;
     solveTank(t);

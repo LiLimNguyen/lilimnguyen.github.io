@@ -132,21 +132,31 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
 window.addEventListener("blur", () => keys.clear());
 
+const keyRamp = [0, 0];
 function keyDrive(p: Side, dt: number) {
   const k = p === 0 ? ["w", "s", "a", "d"] : ["arrowup", "arrowdown", "arrowleft", "arrowright"];
+  const arrows = ["arrowup", "arrowdown", "arrowleft", "arrowright"];
+  const has = (i: number) => keys.has(k[i]) || (p === 0 && shell.vsCpu && keys.has(arrows[i]));
   let dx = 0;
   let dy = 0;
-  if (keys.has(k[0])) dy -= 1;
-  if (keys.has(k[1])) dy += 1;
-  if (keys.has(k[2])) dx -= 1;
-  if (keys.has(k[3])) dx += 1;
-  if (!dx && !dy) return;
+  if (has(0)) dy -= 1;
+  if (has(1)) dy += 1;
+  if (has(2)) dx -= 1;
+  if (has(3)) dx += 1;
+  const ramp = keyRamp[p];
+  if (!dx && !dy) {
+    keyRamp[p] = 0;
+    return;
+  }
+  // Start a little slower and reach full speed over about 0.15 s, for fine control.
+  keyRamp[p] = Math.min(1, ramp + dt * 7);
   // Keys follow the screen: when the table is sideways, up/down move along it.
   if (land) [dx, dy] = [dy, -dx];
   const len = Math.hypot(dx, dy);
   const m = mallets[p];
-  m.tx = m.x + (dx / len) * 1100 * dt * 4;
-  m.ty = m.y + (dy / len) * 1100 * dt * 4;
+  const v = 1100 * (0.35 + 0.65 * keyRamp[p]);
+  m.tx = m.x + (dx / len) * v * dt * 4;
+  m.ty = m.y + (dy / len) * v * dt * 4;
 }
 
 // ---------------------------------------------------------------- computer
