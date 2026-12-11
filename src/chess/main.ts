@@ -9,6 +9,7 @@ import "./chess.css";
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from "chess.js";
 import { Board, type BoardPiece, type BoardState, type MoveAnim } from "./board";
 import { Engine, LEVELS, type Level } from "./engine";
+import { pieceSrc } from "./pieces";
 import { chord, knock, setSoundEnabled, tone, unlockAudio } from "../shared/sound";
 
 // ---------------------------------------------------------------- types
@@ -79,7 +80,7 @@ const GAME_KEY = "gameroom.chess.game";
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const other = (c: Color): Color => (c === "w" ? "b" : "w");
 const colorName = (c: Color) => (c === "w" ? "White" : "Black");
-const pieceUrl = (p: BoardPiece) => `pieces/${p.color}${p.type.toUpperCase()}.svg`;
+const pieceUrl = (p: BoardPiece) => pieceSrc(`${p.color}${p.type.toUpperCase()}`);
 const levelById = (id: number): Level => LEVELS.find((l) => l.id === id) ?? LEVELS[2];
 const tcById = (id: string): TimeControl => TCS.find((t) => t.id === id) ?? TCS[0];
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -153,7 +154,12 @@ let lastTickSecond = -1;
 let searchToken = 0;
 let autoSide: Color = "w"; // local autoflip: the side the board currently faces
 
-const engine = new Engine("engine/stockfish-19-lite-single.js");
+// Online the engine is a plain file next to the page. The offline (double-click)
+// build carries it inside the page instead, because browsers refuse to start a
+// worker from a file on disk.
+const engine = new Engine(
+  import.meta.env.MODE === "offline" ? import("./offline-engine").then((m) => m.engineWorkerUrl()) : "engine/stockfish-19-lite-single.js",
+);
 
 function newGameState(mode: Mode, levelId: number, colorPref: ColorPref, autoflip: boolean, tc: string): Game {
   const user: Color = colorPref === "r" ? (Math.random() < 0.5 ? "w" : "b") : colorPref;

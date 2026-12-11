@@ -11,6 +11,9 @@ import "./base.css";
 import "./shell.css";
 import { chord, setSoundEnabled, soundEnabled, tone, unlockAudio } from "./sound";
 
+/** Link back to the game list: a folder online, a file in the offline copy. */
+const HOME_HREF = import.meta.env.MODE === "offline" ? "index.html" : "../";
+
 export type Mode = "2p" | "cpu";
 export type Side = 0 | 1;
 
@@ -89,7 +92,7 @@ export class Shell {
     document.body.classList.add("duel-page");
 
     this.bar = el(`<header class="site-bar duel-bar">
-      <a class="back-link" href="../" aria-label="All games">${ICONS.back}<span>Games</span></a>
+      <a class="back-link" href="${HOME_HREF}" aria-label="All games">${ICONS.back}<span>Games</span></a>
       <span class="brand">${opts.title}</span>
       <div class="scoreboard" aria-live="polite"></div>
       <button class="icon-btn" data-act="sound" aria-label="Sound"></button>
@@ -362,7 +365,7 @@ export class Shell {
       `<div class="over-badge"></div><h2 class="over-title"></h2><p class="sub over-score"></p>
       <div class="stack"><button class="btn primary big" data-a="rematch">Rematch</button>
       <button class="btn" data-a="menu">Change settings</button>
-      <a class="btn" href="../">All games</a></div>`,
+      <a class="btn" href="${HOME_HREF}">All games</a></div>`,
     );
     d.addEventListener("click", (e) => {
       const a = (e.target as HTMLElement).closest<HTMLElement>("[data-a]")?.dataset.a;

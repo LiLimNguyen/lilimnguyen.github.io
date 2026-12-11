@@ -5,10 +5,14 @@ import "@fontsource/inter/latin-600.css";
 import "@fontsource/inter/latin-700.css";
 import "../shared/base.css";
 import "./home.css";
+import { pieceSrc } from "../chess/pieces";
 
 // Where the Borderline build is hosted (it needs its own site root).
 // Empty until it is online.
-const BORDERLINE_URL = "https://play-borderline.github.io/";
+const OFFLINE = import.meta.env.MODE === "offline";
+const BORDERLINE_URL = OFFLINE ? "" : "https://play-borderline.github.io/";
+/** Offline copies are flat files ("chess.html"); the website uses folders ("chess/"). */
+const pageHref = (href: string) => (OFFLINE && /^[a-z-]+\/$/.test(href) ? href.slice(0, -1) + ".html" : href);
 
 type Tag = "Strategy" | "2 players" | "Arcade" | "Sandbox";
 interface GameCard {
@@ -26,7 +30,7 @@ const sq = (x: number, y: number, s: number, c: string) => `<rect x="${x}" y="${
 function chessArt() {
   let s = "";
   for (let y = 0; y < 5; y++) for (let x = 0; x < 9; x++) s += sq(x * 20 - 10, y * 20 + 2, 20, (x + y) % 2 ? "#7a93a6" : "#e9e3d3");
-  return `${s}<image href="chess/pieces/bK.svg" x="54" y="10" width="52" height="52"/><image href="chess/pieces/wN.svg" x="96" y="44" width="44" height="44"/><image href="chess/pieces/wP.svg" x="22" y="48" width="38" height="38"/>`;
+  return `${s}<image href="${pieceSrc("bK")}" x="54" y="10" width="52" height="52"/><image href="${pieceSrc("wN")}" x="96" y="44" width="44" height="44"/><image href="${pieceSrc("wP")}" x="22" y="48" width="38" height="38"/>`;
 }
 
 const GAMES: GameCard[] = [
@@ -150,7 +154,7 @@ function render() {
     .map((g) => {
       const live = !!g.href;
       const tagName = live ? "a" : "div";
-      const attrs = live ? `href="${g.href}"` : `aria-disabled="true"`;
+      const attrs = live ? `href="${pageHref(g.href)}"` : `aria-disabled="true"`;
       return `<${tagName} class="game${live ? "" : " soon"}" ${attrs} data-id="${g.id}">
         <div class="art" style="background:${g.bg}"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g.art}</svg>
           ${live ? `<span class="badge play">Play</span>` : `<span class="badge">Coming soon</span>`}</div>

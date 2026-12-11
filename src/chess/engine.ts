@@ -38,8 +38,8 @@ export class Engine {
   private ready: Promise<void>;
   failed = false;
 
-  constructor(url: string) {
-    this.ready = new Promise<void>((resolve) => {
+  constructor(source: string | Promise<string>) {
+    this.ready = Promise.resolve(source).then((url) => new Promise<void>((resolve) => {
       try {
         this.worker = new Worker(url);
       } catch {
@@ -61,6 +61,8 @@ export class Engine {
         return this.waitFor((l) => l === "readyok");
       }).then(() => resolve());
       this.send("uci");
+    })).catch(() => {
+      this.failed = true;
     });
   }
 
