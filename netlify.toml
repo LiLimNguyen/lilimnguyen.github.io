@@ -1,0 +1,13 @@
+# Netlify: builds the same site as GitHub Pages, from this repo.
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Chess engine files are large and never change between versions of the same name.
+[[headers]]
+  for = "/chess/engine/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
