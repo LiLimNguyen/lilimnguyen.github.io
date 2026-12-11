@@ -16,6 +16,7 @@ export default defineConfig({
         tanks: "tank-tussle/index.html",
         quick: "quick-draw/index.html",
         stack: "stack-duel/index.html",
+        pool: "pocket-pool/index.html",
       },
     },
   },

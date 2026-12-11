@@ -56,7 +56,7 @@ const GAMES: GameCard[] = [
     blurb: "Eight-ball for two on one screen: line up the cue, set the power, sink your set.",
     tags: ["2 players", "Arcade"],
     players: "2 players",
-    href: "",
+    href: "pocket-pool/",
     bg: "#2f7d4f",
     art: `<rect x="8" y="10" width="144" height="80" rx="10" fill="#3b9460" stroke="#1e1c19" stroke-width="4"/><circle cx="104" cy="50" r="8" fill="#f2c063"/><circle cx="118" cy="42" r="8" fill="#d9472b"/><circle cx="118" cy="58" r="8" fill="#1e1c19"/><circle cx="132" cy="34" r="8" fill="#5f7fd6"/><circle cx="132" cy="50" r="8" fill="#e89a7c"/><circle cx="132" cy="66" r="8" fill="#8f5fd6"/><circle cx="46" cy="50" r="8" fill="#fff"/><line x1="6" y1="64" x2="36" y2="54" stroke="#c79a5b" stroke-width="5" stroke-linecap="round"/>`,
   },
