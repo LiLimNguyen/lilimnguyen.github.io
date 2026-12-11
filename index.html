@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#181715" media="(prefers-color-scheme: dark)" />
+    <title>Gameroom · Free browser games</title>
+    <meta name="description" content="Free games that run right in your browser on phone, tablet or computer. Chess against eight computer opponents, world-conquest strategy, and two-player games for one device." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="home">
+    <header class="site-bar">
+      <a class="brand" href="./">Gameroom</a>
+      <span class="spacer"></span>
+      <a class="back-link" href="#credits">Credits</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Pick a game.<br /><span>Play in seconds.</span></h1>
+        <p>Free games that run right in your browser, on any phone, tablet or computer. No downloads, no accounts.</p>
+      </section>
+
+      <nav class="filters" id="filters" aria-label="Filter games"></nav>
+      <section class="grid" id="grid" aria-live="polite"></section>
+    </main>
+
+    <footer class="foot" id="credits">
+      <h2>Credits</h2>
+      <p>
+        Chess pieces: the “cburnett” set by Colin M. L. Burnett, GPLv2 or later. Chess engine:
+        <a href="https://github.com/official-stockfish/Stockfish" rel="noopener">Stockfish</a> (GPLv3), WebAssembly build by
+        <a href="https://github.com/nmrugg/stockfish.js" rel="noopener">nmrugg/stockfish.js</a>. Chess rules:
+        <a href="https://github.com/jhlywa/chess.js" rel="noopener">chess.js</a> (BSD 2-Clause). Fonts: Oswald and Inter (SIL Open Font License).
+        Sounds are generated in your browser.
+      </p>
+      <p class="fine">Gameroom is an independent project. Game names and designs on this site are original.</p>
+    </footer>
+
+    <script type="module" src="./src/home/main.ts"></script>
+  </body>
+</html>

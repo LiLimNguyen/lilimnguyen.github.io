@@ -1,0 +1,171 @@
+import "@fontsource/oswald/latin-600.css";
+import "@fontsource/oswald/latin-700.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-700.css";
+import "../shared/base.css";
+import "./home.css";
+
+// Where the Borderline build is hosted (it needs its own site root).
+// Empty until it is online.
+const BORDERLINE_URL = "";
+
+type Tag = "Strategy" | "2 players" | "Arcade" | "Sandbox";
+interface GameCard {
+  id: string;
+  name: string;
+  blurb: string;
+  tags: Tag[];
+  players: string;
+  href: string; // empty = coming soon
+  bg: string;
+  art: string; // inline SVG body, viewBox 0 0 160 100
+}
+
+const sq = (x: number, y: number, s: number, c: string) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${c}"/>`;
+function chessArt() {
+  let s = "";
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 9; x++) s += sq(x * 20 - 10, y * 20 + 2, 20, (x + y) % 2 ? "#7a93a6" : "#e9e3d3");
+  return `${s}<image href="chess/pieces/bK.svg" x="54" y="10" width="52" height="52"/><image href="chess/pieces/wN.svg" x="96" y="44" width="44" height="44"/><image href="chess/pieces/wP.svg" x="22" y="48" width="38" height="38"/>`;
+}
+
+const GAMES: GameCard[] = [
+  {
+    id: "chess",
+    name: "Chess",
+    blurb: "Eight computer opponents from first-timer to full engine strength, or pass-and-play with a friend.",
+    tags: ["Strategy", "2 players"],
+    players: "1–2 players",
+    href: "chess/",
+    bg: "#7a93a6",
+    art: chessArt(),
+  },
+  {
+    id: "borderline",
+    name: "Borderline",
+    blurb: "Grow a nation across a real world map, build defenses and silos, and outlast the bots.",
+    tags: ["Strategy"],
+    players: "1 player vs bots",
+    href: BORDERLINE_URL,
+    bg: "#7fb2c9",
+    art: `<path d="M-5 30 Q30 10 60 28 T120 22 T170 34 V105 H-5Z" fill="#c8d98f"/><path d="M-5 62 Q25 44 52 58 T100 54 L96 105 H-5Z" fill="#e8a46f"/><path d="M96 105 L100 54 Q130 44 170 60 V105Z" fill="#b28fd0"/><path d="M60 28 Q80 40 100 54" stroke="#1e1c19" stroke-width="2" fill="none" stroke-dasharray="4 3"/><circle cx="44" cy="74" r="6" fill="#1e1c19"/><circle cx="130" cy="78" r="6" fill="#1e1c19"/><circle cx="84" cy="34" r="6" fill="#1e1c19"/>`,
+  },
+  {
+    id: "pool",
+    name: "Pocket Pool",
+    blurb: "Eight-ball for two on one screen: line up the cue, set the power, sink your set.",
+    tags: ["2 players", "Arcade"],
+    players: "2 players",
+    href: "",
+    bg: "#2f7d4f",
+    art: `<rect x="8" y="10" width="144" height="80" rx="10" fill="#3b9460" stroke="#1e1c19" stroke-width="4"/><circle cx="104" cy="50" r="8" fill="#f2c063"/><circle cx="118" cy="42" r="8" fill="#d9472b"/><circle cx="118" cy="58" r="8" fill="#1e1c19"/><circle cx="132" cy="34" r="8" fill="#5f7fd6"/><circle cx="132" cy="50" r="8" fill="#e89a7c"/><circle cx="132" cy="66" r="8" fill="#8f5fd6"/><circle cx="46" cy="50" r="8" fill="#fff"/><line x1="6" y1="64" x2="36" y2="54" stroke="#c79a5b" stroke-width="5" stroke-linecap="round"/>`,
+  },
+  {
+    id: "stack",
+    name: "Stack Duel",
+    blurb: "Take turns dropping blocks on a shared tower. Whoever topples it loses.",
+    tags: ["2 players", "Arcade"],
+    players: "2 players",
+    href: "",
+    bg: "#f2c063",
+    art: `<rect x="50" y="78" width="60" height="14" rx="3" fill="#1e1c19"/><rect x="56" y="64" width="50" height="14" rx="3" fill="#d9472b"/><rect x="62" y="50" width="44" height="14" rx="3" fill="#5f7fd6"/><rect x="58" y="36" width="40" height="14" rx="3" fill="#2f7d4f"/><rect x="70" y="10" width="36" height="14" rx="3" fill="#e89a7c" transform="rotate(8 88 17)"/>`,
+  },
+  {
+    id: "hockey",
+    name: "Puck Rush",
+    blurb: "Air hockey for two thumbs. First to seven goals takes it.",
+    tags: ["2 players", "Arcade"],
+    players: "2 players",
+    href: "",
+    bg: "#8fc1e3",
+    art: `<rect x="8" y="8" width="144" height="84" rx="14" fill="#e9f3fa" stroke="#1e1c19" stroke-width="4"/><line x1="80" y1="8" x2="80" y2="92" stroke="#d9472b" stroke-width="3"/><circle cx="80" cy="50" r="16" fill="none" stroke="#d9472b" stroke-width="3"/><circle cx="34" cy="50" r="12" fill="#5f7fd6" stroke="#1e1c19" stroke-width="3"/><circle cx="126" cy="38" r="12" fill="#d9472b" stroke="#1e1c19" stroke-width="3"/><circle cx="98" cy="60" r="6" fill="#1e1c19"/>`,
+  },
+  {
+    id: "four",
+    name: "Drop Four",
+    blurb: "Drop discs, block your rival, and connect four in a row before they do.",
+    tags: ["2 players", "Strategy"],
+    players: "1–2 players",
+    href: "",
+    bg: "#5f7fd6",
+    art: (() => {
+      let s = `<rect x="22" y="8" width="116" height="86" rx="8" fill="#3f5fb8" stroke="#1e1c19" stroke-width="4"/>`;
+      const cols = ["", "", "r", "y", "", "", "", "", "r", "y", "y", "", "", "y", "r", "r", "y", "r", "r", "y", "r", "y", "y", "r"];
+      for (let i = 0; i < 24; i++) {
+        const c = cols[i] === "r" ? "#d9472b" : cols[i] === "y" ? "#f2c063" : "#e9e3d3";
+        s += `<circle cx="${38 + (i % 6) * 17}" cy="${24 + Math.floor(i / 6) * 19}" r="7" fill="${c}"/>`;
+      }
+      return s;
+    })(),
+  },
+  {
+    id: "tanks",
+    name: "Tank Tussle",
+    blurb: "Two tanks, one maze, bouncing shells. Outmaneuver and outshoot your friend.",
+    tags: ["2 players", "Arcade"],
+    players: "2 players",
+    href: "",
+    bg: "#c9a46b",
+    art: `<rect x="70" y="14" width="10" height="56" fill="#1e1c19"/><rect x="30" y="70" width="60" height="10" fill="#1e1c19"/><g transform="translate(36 34) rotate(-15)"><rect x="-14" y="-10" width="28" height="20" rx="4" fill="#2f7d4f" stroke="#1e1c19" stroke-width="3"/><rect x="0" y="-3" width="20" height="6" fill="#1e1c19"/></g><g transform="translate(122 64) rotate(160)"><rect x="-14" y="-10" width="28" height="20" rx="4" fill="#d9472b" stroke="#1e1c19" stroke-width="3"/><rect x="0" y="-3" width="20" height="6" fill="#1e1c19"/></g><circle cx="104" cy="30" r="4" fill="#1e1c19"/>`,
+  },
+  {
+    id: "sumo",
+    name: "Ring Out",
+    blurb: "Bump your rival off the shrinking platform. Last one standing wins the round.",
+    tags: ["2 players", "Arcade"],
+    players: "2 players",
+    href: "",
+    bg: "#e3828f",
+    art: `<ellipse cx="80" cy="58" rx="62" ry="30" fill="#f4efe4" stroke="#1e1c19" stroke-width="4"/><ellipse cx="80" cy="58" rx="40" ry="18" fill="none" stroke="#e3828f" stroke-width="3"/><circle cx="62" cy="48" r="14" fill="#5f7fd6" stroke="#1e1c19" stroke-width="3"/><circle cx="96" cy="52" r="14" fill="#f2c063" stroke="#1e1c19" stroke-width="3"/>`,
+  },
+  {
+    id: "reaction",
+    name: "Quick Draw",
+    blurb: "Wait for the signal, then tap first. Jump early and the point goes to your rival.",
+    tags: ["2 players", "Arcade"],
+    players: "2 players",
+    href: "",
+    bg: "#b7a3e0",
+    art: `<rect x="0" y="0" width="80" height="100" fill="#5f7fd6"/><rect x="80" y="0" width="80" height="100" fill="#d9472b"/><circle cx="80" cy="50" r="26" fill="#f2c063" stroke="#1e1c19" stroke-width="4"/><path d="M80 34 V52 L90 60" stroke="#1e1c19" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  },
+  {
+    id: "voxel",
+    name: "Blockhaven",
+    blurb: "A smooth block-building sandbox: dig, build and explore an endless generated world.",
+    tags: ["Sandbox"],
+    players: "1 player",
+    href: "",
+    bg: "#9fd3a8",
+    art: `<g stroke="#1e1c19" stroke-width="3" stroke-linejoin="round"><path d="M50 40 L80 26 L110 40 L80 54Z" fill="#7fc66b"/><path d="M50 40 L80 54 V86 L50 72Z" fill="#a97a54"/><path d="M110 40 L80 54 V86 L110 72Z" fill="#8a6142"/><path d="M110 58 L130 48 L150 58 L130 68Z" fill="#7fc66b"/><path d="M110 58 L130 68 V88 L110 78Z" fill="#a97a54"/><path d="M150 58 L130 68 V88 L150 78Z" fill="#8a6142"/></g>`,
+  },
+];
+
+const FILTERS: ("All" | Tag)[] = ["All", "Strategy", "2 players", "Arcade", "Sandbox"];
+let filter: "All" | Tag = "All";
+
+function render() {
+  const grid = document.getElementById("grid")!;
+  const list = GAMES.filter((g) => filter === "All" || g.tags.includes(filter));
+  grid.innerHTML = list
+    .map((g) => {
+      const live = !!g.href;
+      const tagName = live ? "a" : "div";
+      const attrs = live ? `href="${g.href}"` : `aria-disabled="true"`;
+      return `<${tagName} class="game${live ? "" : " soon"}" ${attrs} data-id="${g.id}">
+        <div class="art" style="background:${g.bg}"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g.art}</svg>
+          ${live ? `<span class="badge play">Play</span>` : `<span class="badge">Coming soon</span>`}</div>
+        <div class="info"><h3>${g.name}</h3><p>${g.blurb}</p><span class="meta">${[g.players, ...g.tags.filter((t) => t !== "2 players")].join(" · ")}</span></div>
+      </${tagName}>`;
+    })
+    .join("");
+  const nav = document.getElementById("filters")!;
+  nav.innerHTML = FILTERS.map((f) => `<button aria-pressed="${f === filter}" data-f="${f}">${f}</button>`).join("");
+}
+
+document.getElementById("filters")!.addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
+  if (!b) return;
+  filter = b.dataset.f as typeof filter;
+  render();
+});
+render();
