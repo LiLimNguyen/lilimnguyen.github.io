@@ -14,6 +14,7 @@ export default defineConfig({
         hockey: "puck-rush/index.html",
         sumo: "ring-out/index.html",
         tanks: "tank-tussle/index.html",
+        quick: "quick-draw/index.html",
       },
     },
   },
