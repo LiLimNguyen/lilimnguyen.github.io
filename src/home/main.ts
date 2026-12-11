@@ -8,7 +8,7 @@ import "./home.css";
 
 // Where the Borderline build is hosted (it needs its own site root).
 // Empty until it is online.
-const BORDERLINE_URL = "";
+const BORDERLINE_URL = "https://play-borderline.github.io/";
 
 type Tag = "Strategy" | "2 players" | "Arcade" | "Sandbox";
 interface GameCard {
