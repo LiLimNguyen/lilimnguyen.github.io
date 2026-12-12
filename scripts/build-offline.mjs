@@ -17,6 +17,8 @@ const PAGES = {
   "quick-draw": "quick-draw/index.html",
   "stack-duel": "stack-duel/index.html",
   "pocket-pool": "pocket-pool/index.html",
+  "draughts": "draughts/index.html",
+  "flip-side": "flip-side/index.html",
 };
 const OUT = "offline/Gameroom";
 const TMP = "offline/.tmp";

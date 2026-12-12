@@ -92,6 +92,8 @@ export default defineConfig({
         quick: "quick-draw/index.html",
         stack: "stack-duel/index.html",
         pool: "pocket-pool/index.html",
+        "draughts": "draughts/index.html",
+        "flip-side": "flip-side/index.html",
       },
     },
   },
