@@ -17,6 +17,7 @@ const PAGES = {
   "quick-draw": "quick-draw/index.html",
   "stack-duel": "stack-duel/index.html",
   "pocket-pool": "pocket-pool/index.html",
+  "blockhaven": "blockhaven/index.html",
   "draughts": "draughts/index.html",
   "flip-side": "flip-side/index.html",
 };

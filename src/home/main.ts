@@ -134,12 +134,42 @@ const GAMES: GameCard[] = [
     art: `<rect x="0" y="0" width="80" height="100" fill="#5f7fd6"/><rect x="80" y="0" width="80" height="100" fill="#d9472b"/><circle cx="80" cy="50" r="26" fill="#f2c063" stroke="#1e1c19" stroke-width="4"/><path d="M80 34 V52 L90 60" stroke="#1e1c19" stroke-width="4" fill="none" stroke-linecap="round"/>`,
   },
   {
+    id: "flip",
+    name: "Flip Side",
+    blurb: "Trap your rival's discs between yours to flip them. Most discs when the board fills wins.",
+    tags: ["Strategy"],
+    players: "1–2 players",
+    href: "flip-side/",
+    bg: "#3f8f6a",
+    art: (() => {
+      let s = `<rect x="30" y="6" width="100" height="88" rx="6" fill="#2f7d4f" stroke="#1e1c19" stroke-width="4"/>`;
+      const d = ["", "w", "b", "", "b", "b", "w", "w", "w", "b", "b", "", "", "w", "b", ""];
+      for (let i = 0; i < 16; i++) if (d[i]) s += `<circle cx="${49 + (i % 4) * 21}" cy="${19 + Math.floor(i / 4) * 21}" r="8" fill="${d[i] === "b" ? "#1e1c19" : "#f4efe4"}" stroke="#1e1c19" stroke-width="2"/>`;
+      return s;
+    })(),
+  },
+  {
+    id: "draughts",
+    name: "Draughts",
+    blurb: "Jump diagonally, chain captures and crown your pieces. Capturing is compulsory.",
+    tags: ["Strategy"],
+    players: "1–2 players",
+    href: "draughts/",
+    bg: "#c98f5a",
+    art: (() => {
+      let s = `<rect x="30" y="6" width="100" height="88" rx="4" fill="#f1dcb4" stroke="#1e1c19" stroke-width="4"/>`;
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if ((r + c) % 2) s += `<rect x="${32 + c * 24}" y="${8 + r * 21}" width="24" height="21" fill="#8a5a36"/>`;
+      s += `<circle cx="68" cy="18" r="8" fill="#d9472b" stroke="#1e1c19" stroke-width="2"/><circle cx="92" cy="60" r="8" fill="#1e1c19"/><circle cx="44" cy="81" r="8" fill="#1e1c19"/><circle cx="116" cy="39" r="8" fill="#d9472b" stroke="#1e1c19" stroke-width="2"/><path d="M110 36 l3 -4 l3 3 l3 -3 l3 4z" fill="#f2c063"/>`;
+      return s;
+    })(),
+  },
+  {
     id: "voxel",
     name: "Blockhaven",
     blurb: "A smooth block-building sandbox: dig, build and explore an endless generated world.",
     tags: ["Sandbox"],
     players: "1 player",
-    href: "",
+    href: "blockhaven/",
     bg: "#9fd3a8",
     art: `<g stroke="#1e1c19" stroke-width="3" stroke-linejoin="round"><path d="M50 40 L80 26 L110 40 L80 54Z" fill="#7fc66b"/><path d="M50 40 L80 54 V86 L50 72Z" fill="#a97a54"/><path d="M110 40 L80 54 V86 L110 72Z" fill="#8a6142"/><path d="M110 58 L130 48 L150 58 L130 68Z" fill="#7fc66b"/><path d="M110 58 L130 68 V88 L110 78Z" fill="#a97a54"/><path d="M150 58 L130 68 V88 L150 78Z" fill="#8a6142"/></g>`,
   },

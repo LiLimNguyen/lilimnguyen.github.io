@@ -12,6 +12,7 @@
   "author": "",
   "license": "GPL-3.0-or-later",
   "devDependencies": {
+    "@types/three": "^0.170.0",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
     "vite-plugin-pwa": "^2.0.0",
@@ -23,7 +24,8 @@
     "@types/matter-js": "^0.20.2",
     "chess.js": "^1.4.0",
     "matter-js": "^0.20.0",
-    "stockfish": "^19.0.2"
+    "stockfish": "^19.0.2",
+    "three": "^0.170.0"
   },
   "private": true,
   "type": "module"
