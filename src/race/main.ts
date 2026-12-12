@@ -9,9 +9,11 @@ import { Car, ChaseCam, EngineSound, SPECS, idle, type DriveInput } from "../dri
 import { Controls, isTouch } from "../drive/controls";
 import { chord, knock, setSoundEnabled, tone, unlockAudio } from "../shared/sound";
 import { registerOfflineApp } from "../shared/offline-app";
+import { requireWebGL } from "../shared/webgl";
 
 registerOfflineApp("../sw.js");
 const HOME_HREF = import.meta.env.MODE === "offline" ? "index.html" : "../";
+if (!requireWebGL("Hairpin", "hairpin/", HOME_HREF)) throw new Error("WebGL is not available here");
 const SAVE_KEY = "gameroom.hairpin.v1";
 const COLOURS = [0xd9472b, 0x2f6fd0, 0xf2c063, 0x2f7d4f, 0x8f5fd6, 0xf4f1ea];
 const RIVALS = [

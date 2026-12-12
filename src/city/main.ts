@@ -10,10 +10,12 @@ import { Car, ChaseCam, EngineSound, SPECS, idle, type DriveInput } from "../dri
 import { Controls, isTouch } from "../drive/controls";
 import { audioContext, chord, knock, setSoundEnabled, tone, unlockAudio } from "../shared/sound";
 import { registerOfflineApp } from "../shared/offline-app";
+import { requireWebGL } from "../shared/webgl";
 import { GRID, HALF, P, SIZE, WATER_Z, buildCity, collide, onRoad, rand } from "./world";
 
 registerOfflineApp("../sw.js");
 const HOME_HREF = import.meta.env.MODE === "offline" ? "index.html" : "../";
+if (!requireWebGL("Harborview", "harborview/", HOME_HREF)) throw new Error("WebGL is not available here");
 const SAVE_KEY = "gameroom.harborview.v1";
 
 interface Save {

@@ -9,9 +9,11 @@ import { AIR, BLOCKS, CS, H, HOTBAR, SEA, WATER, clearOfTrees, heightAt, idx, ke
 import { blockIcon, makeAtlas } from "./textures";
 import { knock, setSoundEnabled, unlockAudio } from "../shared/sound";
 import { registerOfflineApp } from "../shared/offline-app";
+import { requireWebGL } from "../shared/webgl";
 
 registerOfflineApp("../sw.js");
 const HOME_HREF = import.meta.env.MODE === "offline" ? "index.html" : "../";
+if (!requireWebGL("Blockhaven", "blockhaven/", HOME_HREF)) throw new Error("WebGL is not available here");
 const SAVE_KEY = "gameroom.blockhaven.v1";
 const touch = matchMedia("(pointer: coarse)").matches;
 
