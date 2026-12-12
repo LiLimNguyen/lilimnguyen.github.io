@@ -174,6 +174,16 @@ const GAMES: GameCard[] = [
     art: `<rect x="24" y="16" width="112" height="68" rx="10" fill="#fbf8f1" stroke="#1e1c19" stroke-width="4"/><text x="80" y="47" text-anchor="middle" font-family="Oswald, Arial Narrow, sans-serif" font-weight="700" font-size="18" fill="#1e1c19">NAME A BIRD</text><rect x="36" y="58" width="16" height="16" rx="3" fill="#8c8576"/><rect x="56" y="58" width="16" height="16" rx="3" fill="#5f7fd6"/><rect x="76" y="58" width="16" height="16" rx="3" fill="#2f7d4f"/><rect x="96" y="58" width="16" height="16" rx="3" fill="#c98a12"/><rect x="116" y="58" width="16" height="16" rx="3" fill="#d9472b" stroke="#1e1c19" stroke-width="2.5"/>`,
   },
   {
+    id: "hairpin",
+    name: "Hairpin",
+    blurb: "3D racing on a sunny circuit. Five rivals, three laps, and one very tight hairpin.",
+    tags: ["3D", "Arcade"],
+    players: "1 player",
+    href: "hairpin/",
+    bg: "#8fc6e8",
+    art: `<path d="M-5 100 L60 40 L100 40 L165 100Z" fill="#55585c"/><path d="M60 40 L100 40" stroke="#f4f1ea" stroke-width="2"/><path d="M80 44 V52 M80 60 V70 M80 80 V96" stroke="#f4f1ea" stroke-width="3"/><path d="M-5 100 L60 40" stroke="#d9472b" stroke-width="6" stroke-dasharray="8 8"/><path d="M165 100 L100 40" stroke="#d9472b" stroke-width="6" stroke-dasharray="8 8"/><g stroke="#1e1c19" stroke-width="3" stroke-linejoin="round"><rect x="58" y="62" width="44" height="22" rx="4" fill="#d9472b"/><rect x="64" y="52" width="32" height="12" rx="3" fill="#b8361d"/><rect x="60" y="82" width="10" height="8" rx="2" fill="#1e1c19"/><rect x="90" y="82" width="10" height="8" rx="2" fill="#1e1c19"/></g><rect x="62" y="68" width="8" height="5" fill="#ff8a7a"/><rect x="90" y="68" width="8" height="5" fill="#ff8a7a"/>`,
+  },
+  {
     id: "voxel",
     name: "Blockhaven",
     blurb: "A smooth block-building sandbox: dig, build and explore an endless generated world.",

@@ -92,6 +92,7 @@ export default defineConfig({
         quick: "quick-draw/index.html",
         stack: "stack-duel/index.html",
         pool: "pocket-pool/index.html",
+        "hairpin": "hairpin/index.html",
         "deep-cut": "deep-cut/index.html",
         "blockhaven": "blockhaven/index.html",
         "draughts": "draughts/index.html",

@@ -99,3 +99,8 @@ export function tone(o: { freq: number; type?: OscillatorType; gain?: number; at
 export function chord(freqs: number[], o: { gap?: number; type?: OscillatorType; gain?: number; decay?: number } = {}) {
   freqs.forEach((f, i) => tone({ freq: f, type: o.type ?? "triangle", gain: o.gain ?? 0.14, decay: o.decay ?? 0.5, delay: i * (o.gap ?? 0.09) }));
 }
+
+/** The shared audio context (null while sound is off or unavailable). */
+export function audioContext(): AudioContext | null {
+  return audio();
+}
