@@ -15,7 +15,7 @@ const BORDERLINE_URL = OFFLINE ? "" : "https://play-borderline.github.io/";
 /** Offline copies are flat files ("chess.html"); the website uses folders ("chess/"). */
 const pageHref = (href: string) => (OFFLINE && /^[a-z-]+\/$/.test(href) ? href.slice(0, -1) + ".html" : href);
 
-type Tag = "Strategy" | "2 players" | "Arcade" | "Sandbox";
+type Tag = "Strategy" | "2 players" | "Arcade" | "Trivia" | "3D";
 interface GameCard {
   id: string;
   name: string;
@@ -164,10 +164,20 @@ const GAMES: GameCard[] = [
     })(),
   },
   {
+    id: "deepcut",
+    name: "Deep Cut",
+    blurb: "Rare-answer trivia. Name something nobody else would: the rarer your answer, the bigger the score.",
+    tags: ["Trivia"],
+    players: "1–2 players",
+    href: "deep-cut/",
+    bg: "#f2c063",
+    art: `<rect x="24" y="16" width="112" height="68" rx="10" fill="#fbf8f1" stroke="#1e1c19" stroke-width="4"/><text x="80" y="47" text-anchor="middle" font-family="Oswald, Arial Narrow, sans-serif" font-weight="700" font-size="18" fill="#1e1c19">NAME A BIRD</text><rect x="36" y="58" width="16" height="16" rx="3" fill="#8c8576"/><rect x="56" y="58" width="16" height="16" rx="3" fill="#5f7fd6"/><rect x="76" y="58" width="16" height="16" rx="3" fill="#2f7d4f"/><rect x="96" y="58" width="16" height="16" rx="3" fill="#c98a12"/><rect x="116" y="58" width="16" height="16" rx="3" fill="#d9472b" stroke="#1e1c19" stroke-width="2.5"/>`,
+  },
+  {
     id: "voxel",
     name: "Blockhaven",
     blurb: "A smooth block-building sandbox: dig, build and explore an endless generated world.",
-    tags: ["Sandbox"],
+    tags: ["3D"],
     players: "1 player",
     href: "blockhaven/",
     bg: "#9fd3a8",
@@ -175,7 +185,7 @@ const GAMES: GameCard[] = [
   },
 ];
 
-const FILTERS: ("All" | Tag)[] = ["All", "Strategy", "2 players", "Arcade", "Sandbox"];
+const FILTERS: ("All" | Tag)[] = ["All", "Strategy", "2 players", "Arcade", "Trivia", "3D"];
 let filter: "All" | Tag = "All";
 
 function render() {
