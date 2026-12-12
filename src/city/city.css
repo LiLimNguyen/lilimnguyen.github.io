@@ -1,0 +1,109 @@
+.hv-cash {
+  font: 700 26px/1 var(--font-display);
+  letter-spacing: 0.02em;
+  color: #9ee6a0;
+}
+.hv-cash b {
+  color: #fff;
+}
+.hv-stars {
+  display: flex;
+  gap: 2px;
+  font-size: 22px;
+  line-height: 1;
+}
+.hv-stars span {
+  color: rgba(255, 255, 255, 0.35);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+.hv-stars span.on {
+  color: #f2c063;
+}
+.hv-stars.flash span.on {
+  animation: hv-blink 0.6s steps(2) infinite;
+}
+@keyframes hv-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.hv-job {
+  font: 600 14px/1.3 var(--font-body);
+  text-align: center;
+  max-width: 60vw;
+}
+.hv-job b {
+  font: 700 18px/1 var(--font-display);
+  margin-left: 4px;
+}
+.hv-job b.low {
+  color: #ff8a7a;
+}
+.hv-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(20, 18, 16, 0.7);
+  font: 600 16px/1.2 var(--font-body);
+  pointer-events: none;
+  z-index: 3;
+}
+.hv-hint kbd {
+  display: inline-block;
+  min-width: 22px;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #fbf8f1;
+  color: #1e1c19;
+  font: 700 14px/1.4 var(--font-body);
+  text-align: center;
+}
+.hv-foot[hidden] {
+  display: none;
+}
+.hv-stick {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  background: rgba(30, 28, 25, 0.2);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 4;
+}
+.hv-stick.on {
+  opacity: 1;
+}
+.hv-stick i {
+  position: absolute;
+  left: 35px;
+  top: 35px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+}
+.hv-enter {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: 96px;
+  height: 64px;
+  background: rgba(242, 192, 99, 0.95);
+  z-index: 5;
+}
+.hv-enter[hidden] {
+  display: none;
+}
+.hv-progress {
+  font-weight: 600;
+  color: var(--ink);
+}

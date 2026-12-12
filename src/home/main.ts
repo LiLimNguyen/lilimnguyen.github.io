@@ -184,6 +184,16 @@ const GAMES: GameCard[] = [
     art: `<path d="M-5 100 L60 40 L100 40 L165 100Z" fill="#55585c"/><path d="M60 40 L100 40" stroke="#f4f1ea" stroke-width="2"/><path d="M80 44 V52 M80 60 V70 M80 80 V96" stroke="#f4f1ea" stroke-width="3"/><path d="M-5 100 L60 40" stroke="#d9472b" stroke-width="6" stroke-dasharray="8 8"/><path d="M165 100 L100 40" stroke="#d9472b" stroke-width="6" stroke-dasharray="8 8"/><g stroke="#1e1c19" stroke-width="3" stroke-linejoin="round"><rect x="58" y="62" width="44" height="22" rx="4" fill="#d9472b"/><rect x="64" y="52" width="32" height="12" rx="3" fill="#b8361d"/><rect x="60" y="82" width="10" height="8" rx="2" fill="#1e1c19"/><rect x="90" y="82" width="10" height="8" rx="2" fill="#1e1c19"/></g><rect x="62" y="68" width="8" height="5" fill="#ff8a7a"/><rect x="90" y="68" width="8" height="5" fill="#ff8a7a"/>`,
   },
   {
+    id: "harborview",
+    name: "Harborview",
+    blurb: "An open 3D city by the sea. Borrow cars, run jobs and taxi fares, race the streets and dodge the police.",
+    tags: ["3D"],
+    players: "1 player",
+    href: "harborview/",
+    bg: "#f3c9a1",
+    art: `<rect x="0" y="74" width="160" height="26" fill="#3d8fc4"/><g stroke="#1e1c19" stroke-width="3" stroke-linejoin="round"><rect x="14" y="30" width="26" height="46" fill="#9fb4c7"/><rect x="44" y="12" width="30" height="64" fill="#7d8a96"/><rect x="78" y="38" width="22" height="38" fill="#c96f4a"/><rect x="104" y="24" width="28" height="52" fill="#e8d9b5"/><rect x="136" y="46" width="18" height="30" fill="#a6c4a2"/></g><g fill="#1e1c19" opacity="0.55"><rect x="50" y="20" width="6" height="6"/><rect x="62" y="20" width="6" height="6"/><rect x="50" y="34" width="6" height="6"/><rect x="62" y="34" width="6" height="6"/><rect x="50" y="48" width="6" height="6"/><rect x="62" y="48" width="6" height="6"/><rect x="110" y="32" width="6" height="6"/><rect x="122" y="32" width="6" height="6"/><rect x="110" y="46" width="6" height="6"/><rect x="122" y="46" width="6" height="6"/></g><circle cx="132" cy="14" r="8" fill="#ffe2a8"/>`,
+  },
+  {
     id: "voxel",
     name: "Blockhaven",
     blurb: "A smooth block-building sandbox: dig, build and explore an endless generated world.",
